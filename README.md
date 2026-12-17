@@ -1,6 +1,6 @@
 # Job contacts (beta)
 
-A free skill for [Claude Code](https://claude.com/claude-code). Give it a job title and a company, and it looks for hiring posts and for people worth contacting.
+A free skill for [Claude Code](https://claude.com/claude-code). Give it a link to a job description (not from LinkedIn) and it looks for hiring posts and for people worth contacting.
 
 ## Set it up (no coding needed)
 
@@ -10,10 +10,10 @@ Open Claude Code and paste this:
 Set up the job contacts skill from https://github.com/arushkukreja/job-contacts-skill. Follow the instructions in its README.
 ```
 
-Then ask:
+Then paste a job description link from the company's careers page or a job board (not LinkedIn) and run the skill:
 
 ```text
-Find contacts for the Data Analyst job at <company>.
+Run the job contacts skill on this job: <link>
 ```
 
 You need a free key from [serper.dev](https://serper.dev) for the searches. Claude will show you where to put it.
@@ -30,7 +30,7 @@ Follow these with the user, explaining each step in plain language. Ask before i
 3. Check the script: `python3 ~/.claude/skills/job-contacts/scripts/find_contacts.py --selftest` should print `selftest ok`.
 4. Ask the user to create a free account at https://serper.dev and copy their API key.
 5. Create `~/.claude/skills/job-contacts/.env` containing `SERPER_API_KEY=` with nothing after it, unless the file exists. Open it in a text editor so the user can paste the key and save. **Never ask for the key in chat, and never print it.**
-6. Tell the user to start a new Claude Code session, then try the example question above.
+6. Tell the user to start a new Claude Code session, then paste a job link as shown above.
 
 ## Please know
 

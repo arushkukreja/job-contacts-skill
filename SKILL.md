@@ -1,6 +1,6 @@
 ---
 name: job-contacts
-description: Find the hiring manager, recruiters and team for a specific job at a company, so the user can connect on LinkedIn before or after applying. Use when the user gives a job title plus company (or a job link) and asks for best contacts, who to reach out to, the hiring manager, recruiters, or connection notes.
+description: Find the hiring manager, recruiters and team for a specific job at a company, so the user can connect on LinkedIn before or after applying. Use when the user gives a job description link (or a job title plus company) and asks for best contacts, who to reach out to, the hiring manager, recruiters, or connection notes.
 ---
 
 # Job contacts (beta)
@@ -8,7 +8,7 @@ description: Find the hiring manager, recruiters and team for a specific job at 
 Given a job title and a company, return the people worth contacting, each marked **Confirmed** or **Unclear**, with an optional LinkedIn connection note. It has been tried on only a handful of jobs, so treat every result as a lead to check.
 
 ## Inputs
-Job title, company name, and the job link if there is one. If the company name is common, also get the company website to pick the right one.
+A link to the job description from the company's careers page or a job board, not LinkedIn. Read the job title and company name from that page. If the link is from LinkedIn, ask for the company's own posting instead. If the page cannot be read, ask the user to paste the job text. If the company name is common, also get the company website to pick the right one.
 
 ## Rules
 - The key comes from the `SERPER_API_KEY` environment variable or a `.env` file in this skill's folder. Never ask for it in chat or print it.
@@ -16,7 +16,7 @@ Job title, company name, and the job link if there is one. If the company name i
 - Never state someone still works there. Always say "check the profile first".
 
 ## Steps
-1. Read the job (title, team or product keywords, location) from the posting text.
+1. Read the job (title, team or product keywords, location) from the page at that link.
 2. Run the script from this skill's folder:
    ```bash
    python3 scripts/find_contacts.py --company "Company" --title "Job title" \
